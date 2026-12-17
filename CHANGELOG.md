@@ -49,16 +49,8 @@
 - **MCP tool calls during startup**: A tool call to an MCP server that is still starting waits up to 60 seconds for it to connect instead of failing immediately. If the server fails or times out, later calls fail right away with the reason instead of waiting again.
 - **Starting MCP servers in Cosmos**: While a tool call waits for its MCP server, the tool row shows that it is starting. `find-tool` lists starting servers and shows its search progress, and the agent is told which servers are still starting so it does not report them as unavailable.
 - **Cloud command startup**: Short cloud commands start faster without loading the full coding agent.
-- **Newline shortcuts**: Ctrl+J inserts a new line in terminals with enhanced key reporting; `/hotkeys` shows Shift+Enter when enhanced keyboard support is confirmed, otherwise Ctrl+J.
-- **Hidden thinking**: Turning on Hide thinking in `/settings` no longer leaves a `Thinking...` line in each reply.
-- **Daemon keyboard input**: Background Git and SSH operations no longer consume dashboard keyboard input or wait indefinitely for authentication.
-- **Plugin contents**: `/plugins` shows categorized commands, agents, rules, MCP servers, hooks, and skills, including for disabled plugins.
 - **Startup requests**: Initial requests wait for workspace indexing permission decisions, without waiting for indexing to finish.
-- **Working directory**: Augment models now know the current working directory, so searches stay in your project instead of scanning the whole filesystem.
-- **Indexing progress**: The indexing percentage no longer shows 100% while files are still pending.
 - **Login JSON paste**: Interactive login and `/login` always finish by pasting the JSON response from the browser, and `auggie auth login --json` does the same from the command line.
-- **MCP server recovery**: An MCP server that reconnects after its sign-in is refreshed shows as connected again instead of staying marked as failed.
-- **Local MCP startup**: A local MCP server that fails to launch or exits during startup is retried automatically instead of staying failed for the rest of the session.
 - **Cloud command retries**: `auggie cloud` commands retry temporary server errors up to 3 times for requests that are safe to repeat, and `--no-retries` turns this off.
 
 ### 1.2.3
