@@ -1,5 +1,17 @@
 # Changelog
 
+### 1.3.1
+
+### Changed
+
+- **Cloud secret eligibility**: `auggie cloud secret get` and `list` now show whether a secret is eligible for installation in a cloud VM and why it may be withheld.
+
+### Fixed
+
+- **Folder trust**: Opening a workspace without project resources no longer prompts for trust or remembers the folder as trusted.
+- **Prompt caching during MCP startup**: Cosmos sessions can keep reusing cached model context as MCP servers finish starting.
+- **Folder trust prompt**: Choosing “Trust and continue” now clears the prompt before the editor opens.
+
 ### 1.3.0
 
 ### New Features
