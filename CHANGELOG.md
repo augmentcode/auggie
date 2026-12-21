@@ -9,49 +9,7 @@
 ### Fixed
 
 - **Folder trust**: Opening a workspace without project resources no longer prompts for trust or remembers the folder as trusted.
-- **Codebase retrieval freshness**: Incremental Git indexing now removes edited, deleted, renamed, and newly ignored files from commit snapshots and falls back when a previously indexed commit is inconsistent.
-- **Workspace indexing in ACP editors**: Zed and other ACP editors now ask whether to index each new folder before the first chat message, with options for this session or future sessions.
-- **Editor MCP servers**: ACP sessions can use the editor’s tools alongside configured MCP servers, without changing user settings. MCP setup warnings appear as separate notices in editors that support them, or on stderr otherwise, never as chat replies.
-- **Busy MCP servers**: When a server asks for more time, Auggie waits before retrying the connection.
-- **ACP tool titles**: Editors such as Zed now show the shell command, file path, codebase question, or web search query in each supported tool’s label, including in restored sessions. In Zed, click a file tool’s label to open the file.
-- **Preview tunnel idle keepalive**: Active HTTP and WebSocket preview tunnel traffic is once again reported in VM heartbeats so cloud sessions stay running during active preview testing while unused sessions still idle-stop on schedule.
-- **MCP paths with spaces**: Executable and script paths containing spaces or parentheses no longer need extra shell quotes; for example, `{"command":"node","args":["/opt/My Tools (beta)/server.js"]}` passes the whole script path to Node.
-- **ACP context usage**: Editors can show how much of the model’s context window a session uses after each prompt, along with cumulative cost when available.
-- **ACP slash commands**: Editors connected over ACP, such as Zed, now list skills, prompt templates, and extension commands in their slash-command menu.
-- **ACP sign-in**: Editors such as Zed can offer terminal or browser sign-in when auggie needs credentials.
-- **Faster file listings**: `auggie cloud vfs files` lists current files by default; `--include-history` adds version counts, while `--all` scans history to include retained deleted files.
-- **Custom agent tools**: Omitted or empty tool lists inherit eligible MCP and integration tools, and nonempty tool exclusions take precedence over tool lists; `tools: none` still selects no ordinary tools, and excluded MCP tools stay blocked when using tool search.
-- **MCP tool details**: Tool discovery shows the server and query, and execution shows the tool and server, with full arguments, progress, and results when expanded.
-- **Windows session import**: Fixed `/import-legacy-sessions` on Windows.
-- **Faster help**: `--help` and `-h` skip automatic skill-folder scans while retaining extension flags.
-- **Disabled skill discovery**: `--no-skills` skips ordinary skill-folder scans while retaining explicitly requested and extension-supplied skills.
-- **BYOK errors**: Provider rejection messages are preserved regardless of the HTTP status code.
-- **Skill discovery**: Directory link cycles and unusually large or deep skill folders no longer cause unbounded scanning, and incomplete discovery produces a warning.
-- **Daemon shutdown**: Stopping a daemon session waits for it to exit and forcibly terminates it if graceful shutdown stalls.
-- **Windows shell fallback**: Unusable Bash installations are skipped so commands can use another available shell.
-- **MCP startup notices**: Agent-only instructions about starting MCP servers no longer appear inside your messages in Cosmos.
-- **Private network MCP servers**: Cosmos sessions now explain when a private network tunnel or connector is unavailable instead of reporting a secret-access error.
-- **MCP tools on the first message**: In cloud sessions, the first message waits briefly for the session's MCP servers to connect, so their tools are available on the first turn.
-- **Isolated subagent work**: Commits made by a subagent running in its own worktree are kept on its branch, and the result shows how to review and merge that branch, including when the subagent fails. If saving the branch fails, the worktree is kept instead of deleted.
-- **VFS upload errors**: Upload failures now show whether a file is too large or the filesystem's storage or file-count quota is full.
-- **Re-adding MCP servers**: Removing and re-adding an MCP server in a running session after its network settings changed no longer fails.
-- **MCP add failures**: When adding an MCP server to a running session fails, the session says whether the server didn't start or its previous credential couldn't be cleared.
-- **MCP startup status in Cosmos**: A slow-starting MCP server shows as Starting instead of Failed, and is only marked failed if it still has not connected after 60 seconds.
-- **MCP tool calls during startup**: A tool call to an MCP server that is still starting waits up to 60 seconds for it to connect instead of failing immediately. If the server fails or times out, later calls fail right away with the reason instead of waiting again.
-- **Starting MCP servers in Cosmos**: While a tool call waits for its MCP server, the tool row shows that it is starting; `find-tool` shows its search progress and can report servers still starting in its results.
 - **Prompt caching during MCP startup**: Cosmos sessions can keep reusing cached model context as MCP servers finish starting.
-- **Cloud command startup**: Short cloud commands start faster without loading the full coding agent.
-- **Newline shortcuts**: Ctrl+J inserts a new line in terminals with enhanced key reporting; `/hotkeys` shows Shift+Enter when enhanced keyboard support is confirmed, otherwise Ctrl+J.
-- **Hidden thinking**: Turning on Hide thinking in `/settings` no longer leaves a `Thinking...` line in each reply.
-- **Daemon keyboard input**: Background Git and SSH operations no longer consume dashboard keyboard input or wait indefinitely for authentication.
-- **Plugin contents**: `/plugins` shows categorized commands, agents, rules, MCP servers, hooks, and skills, including for disabled plugins.
-- **Startup requests**: Initial requests wait for workspace indexing permission decisions, without waiting for indexing to finish.
-- **Working directory**: Augment models now know the current working directory, so searches stay in your project instead of scanning the whole filesystem.
-- **Indexing progress**: The indexing percentage no longer shows 100% while files are still pending.
-- **Login JSON paste**: Interactive login and `/login` always finish by pasting the JSON response from the browser, and `auggie auth login --json` does the same from the command line.
-- **MCP server recovery**: An MCP server that reconnects after its sign-in is refreshed shows as connected again instead of staying marked as failed.
-- **Local MCP startup**: A local MCP server that fails to launch or exits during startup is retried automatically instead of staying failed for the rest of the session.
-- **Cloud command retries**: `auggie cloud` commands retry temporary server errors up to 3 times for requests that are safe to repeat, and `--no-retries` turns this off.
 - **Folder trust prompt**: Choosing “Trust and continue” now clears the prompt before the editor opens.
 
 ### 1.3.0
