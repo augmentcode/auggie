@@ -15,7 +15,7 @@ Usage:
 Examples:
     python prompt_to_code_v2.py my_prompt.txt
     python prompt_to_code_v2.py my_prompt.txt --output generated_script.py
-    python prompt_to_code_v2.py my_prompt.txt --model sonnet4.5
+    python prompt_to_code_v2.py my_prompt.txt --model sonnet5.6
 """
 
 import argparse
@@ -260,7 +260,7 @@ def validate_code(code: str, workspace_root: str) -> ValidationResult:
 
 def convert_prompt_to_code_v2(
     prompt_content: str,
-    model: str = "sonnet4.5",
+    model: str = "sonnet5.6",
     workspace_root: str = ".",
     max_iterations: int = 3,
     timeout: int = 300,
@@ -495,8 +495,8 @@ def main():
         "--model",
         "-m",
         type=str,
-        default="sonnet4.5",
-        help="AI model to use (default: sonnet4.5)",
+        default="sonnet5.6",
+        help="AI model to use (default: sonnet5.6)",
     )
     parser.add_argument(
         "--workspace-root",

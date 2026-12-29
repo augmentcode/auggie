@@ -199,7 +199,7 @@ from auggie_sdk import Auggie
 
 def main():
     # Create agent
-    agent = Auggie(workspace_root=".", model="claude-3-5-sonnet-latest")
+    agent = Auggie(workspace_root=".", model="sonnet5.6")
 
     # Your workflow here
     result = agent("Your instruction")
@@ -226,7 +226,7 @@ class YourDataClass:
     field2: int
 
 def main():
-    agent = Auggie(workspace_root=".", model="claude-3-5-sonnet-latest")
+    agent = Auggie(workspace_root=".", model="sonnet5.6")
 
     # Stage 1: Get structured data
     items = agent("Get items", list[YourDataClass])
@@ -257,7 +257,7 @@ python basic_usage.py
 python basic_usage.py --workspace /path/to/workspace
 
 # Run with different model
-python basic_usage.py --model gpt-4o
+python basic_usage.py --model sonnet5.6
 ```
 
 ## Documentation
