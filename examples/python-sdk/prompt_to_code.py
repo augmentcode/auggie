@@ -13,7 +13,7 @@ Usage:
 Examples:
     python prompt_to_code.py my_prompt.txt
     python prompt_to_code.py my_prompt.txt --output generated_script.py
-    python prompt_to_code.py my_prompt.txt --model sonnet4.5
+    python prompt_to_code.py my_prompt.txt --model sonnet5.6
 """
 
 import argparse
@@ -151,7 +151,7 @@ def read_prompt_file(file_path: str) -> str:
 
 def convert_prompt_to_code(
     prompt_content: str,
-    model: str = "sonnet4.5",
+    model: str = "sonnet5.6",
     workspace_root: Optional[str] = None,
 ) -> ConversionResult:
     """
@@ -228,7 +228,7 @@ def main():
 Examples:
   %(prog)s my_prompt.txt
   %(prog)s my_prompt.txt --output generated_script.py
-  %(prog)s my_prompt.txt --model sonnet4.5
+  %(prog)s my_prompt.txt --model sonnet5.6
         """,
     )
 
@@ -246,8 +246,8 @@ Examples:
     parser.add_argument(
         "-m",
         "--model",
-        help="Model to use for conversion (default: sonnet4.5)",
-        default="sonnet4.5",
+        help="Model to use for conversion (default: sonnet5.6)",
+        default="sonnet5.6",
     )
 
     parser.add_argument(

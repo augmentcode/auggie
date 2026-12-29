@@ -50,7 +50,7 @@ python prompt_to_code.py my_prompt.txt --output my_workflow.py
 ### With Custom Model
 
 ```bash
-python prompt_to_code.py my_prompt.txt --model claude-3-5-sonnet-latest
+python prompt_to_code.py my_prompt.txt --model sonnet5.6
 ```
 
 ### With Custom Workspace
@@ -96,7 +96,7 @@ class SecurityIssue:
     line_number: int
 
 def main():
-    agent = Auggie(workspace_root=".", model="claude-3-5-sonnet-latest")
+    agent = Auggie(workspace_root=".", model="sonnet5.6")
 
     # Stage 1: Get list of Python files
     files = agent("List all Python files in src/ directory", list[str])
@@ -223,7 +223,7 @@ optional arguments:
   -o OUTPUT, --output OUTPUT
                         Output file path for the generated program (default: auto-generated)
   -m MODEL, --model MODEL
-                        Model to use for conversion (default: claude-3-5-sonnet-latest)
+                        Model to use for conversion (default: sonnet5.6)
   -w WORKSPACE, --workspace WORKSPACE
                         Workspace root directory (default: current directory)
 ```

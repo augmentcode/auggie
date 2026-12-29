@@ -46,7 +46,7 @@ def main():
     import os
     agent = Auggie(
         workspace_root=os.getcwd(),  # Use current working directory
-        model="sonnet4.5"
+        model="sonnet5.6"
     )
     
     # ============================================================================

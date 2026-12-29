@@ -58,7 +58,7 @@ def example_basic_usage():
     # Create client without listener
     # You can optionally specify model and workspace_root:
     # client = AuggieACPClient(
-    #     model="sonnet4.5",  # Model string
+    #     model="sonnet5.6",  # Model string
     #     workspace_root="/path/to/workspace"
     # )
     client = AuggieACPClient()
@@ -193,13 +193,13 @@ def example_model_and_workspace():
     # Create client with specific model and workspace
     # Use model string directly:
     client = AuggieACPClient(
-        model="sonnet4.5",  # Model string
+        model="sonnet5.6",  # Model string
         workspace_root=os.getcwd(),  # Specify workspace root
     )
 
     # Or use a string directly:
     # client = AuggieACPClient(
-    #     model="sonnet4.5",  # String also works
+    #     model="sonnet5.6",  # String also works
     #     workspace_root=os.getcwd(),
     # )
 

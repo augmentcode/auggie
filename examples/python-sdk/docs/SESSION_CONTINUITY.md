@@ -202,7 +202,7 @@ print(result)  # 4
 ```python
 from auggie_sdk.acp import AuggieACPClient
 
-client = AuggieACPClient(model="claude-3-5-sonnet-latest")
+client = AuggieACPClient(model="sonnet5.6")
 client.start()
 
 # All these share context automatically
@@ -221,7 +221,7 @@ If you're using `Agent` with sessions:
 # Before (Agent with session)
 from auggie_sdk import Auggie
 
-agent = Auggie(workspace_root="/path/to/workspace", model="claude-3-5-sonnet-latest")
+agent = Auggie(workspace_root="/path/to/workspace", model="sonnet5.6")
 
 with agent.session() as session:
     session.run("Create a function")
@@ -237,7 +237,7 @@ from auggie_sdk.acp import AuggieACPClient
 
 client = AuggieACPClient(
     workspace_root="/path/to/workspace",
-    model="claude-3-5-sonnet-latest"
+    model="sonnet5.6"
 )
 
 client.start()

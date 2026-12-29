@@ -34,7 +34,7 @@ def demo_session_continuity():
 
     # Create client with listener for real-time output
     client = AuggieACPClient(
-        model="sonnet4.5", listener=SimpleListener()
+        model="sonnet5.6", listener=SimpleListener()
     )
 
     print("Starting ACP client (creates a persistent session)...")

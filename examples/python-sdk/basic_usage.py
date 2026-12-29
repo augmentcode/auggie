@@ -31,8 +31,8 @@ def main():
     """Demonstrate basic agent usage."""
 
     # Create an agent with custom model
-    # Supported models: "haiku4.5", "sonnet4.5", "sonnet4", "gpt5"
-    agent = Auggie(model="sonnet4.5")
+    # For example: "haiku5.5", "sonnet5.6"
+    agent = Auggie(model="sonnet5.6")
 
     print("🤖 Basic Agent Usage Examples")
     print("=" * 40)

@@ -70,7 +70,7 @@ This separation ensures the protocol client remains reusable and spec-compliant,
 from auggie_sdk.acp import AuggieACPClient
 
 client = AuggieACPClient(
-    model="claude-3-5-sonnet-latest",      # CLI arg
+    model="sonnet5.6",      # CLI arg
     workspace_root="/path/to/workspace",   # CLI arg
     listener=MyEventListener()             # ACP feature
 )
@@ -101,7 +101,7 @@ from auggie_sdk import Auggie
 
 agent = Auggie(
     workspace_root="/path/to/workspace",
-    model="claude-3-5-sonnet-latest"
+    model="sonnet5.6"
 )
 
 # Typed returns - SDK feature
@@ -120,7 +120,7 @@ from auggie_sdk import AgentACP
 
 agent = AgentACP(
     workspace_root="/path/to/workspace",
-    model="claude-3-5-sonnet-latest"
+    model="sonnet5.6"
 )
 
 # Same API as Agent, but uses ACP client internally
@@ -167,7 +167,7 @@ The ACP client passes configuration to the CLI via command-line arguments rather
 
 ```python
 # Model and workspace are CLI arguments
-cli_args = ["node", "augment.mjs", "--acp", "--model", "claude-3-5-sonnet-latest", "--workspace-root", "/path"]
+cli_args = ["node", "augment.mjs", "--acp", "--model", "sonnet5.6", "--workspace-root", "/path"]
 
 # NOT protocol parameters
 # NewSessionRequest only has: cwd, mcpServers
